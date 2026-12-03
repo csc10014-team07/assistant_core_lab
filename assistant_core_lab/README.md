@@ -1,4 +1,4 @@
-# Study Assistant — backend (Lab 6 reference)
+# Study Assistant (Lab 8 reference)
 
 ## Setup
 ```
@@ -6,26 +6,11 @@ python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\a
 pip install -r requirements.txt && pip install -e .
 cp .env.example .env
 ```
-## Run the Application (Lab 7 — C.1 Two Servers, Two Terminals)
-
-The assistant runs as two decoupled programs in separate terminals:
-
-### Terminal 1 — Backend (API)
-```bash
+## Run the API
+```
 uvicorn assistant_api.main:create_app --factory --reload
 ```
-- Port: `8000` (http://127.0.0.1:8000)
-- OpenAPI Documentation: http://127.0.0.1:8000/docs
-- Health check: http://127.0.0.1:8000/health
-
-### Terminal 2 — Frontend (Streamlit UI)
-```bash
-streamlit run ui/app.py
-```
-- Port: `8501` (http://localhost:8501)
-- If the API backend is not running, the page displays a red error notice at the top:
-  `"The assistant backend is not reachable. Start it with: uvicorn assistant_api.main:create_app --factory"`
-- Custom API endpoint (optional): set `ASSISTANT_API_URL=http://<host>:<port>` before launching Streamlit.
+Open http://127.0.0.1:8000/docs for the interactive OpenAPI documentation.
 
 ## API contract (v1)
 | Method | Path | Body | Success | Errors |
@@ -55,6 +40,19 @@ LLM_PROVIDER=ollama LLM_MODEL=llama3.2 python -m assistant_core "..."     # loca
 python eval/compare_paths.py                                              # deterministic vs retrieval vs LLM
 ```
 `/v1/chat` responses now include `path` (deterministic | retrieval | llm | tool | abstain), `escalate` and `confidence`.
+
+## User interface (Lab 7)
+Start the API first, then in a second terminal:
+```
+streamlit run ui/app.py            # opens http://localhost:8501
+```
+The UI talks to the backend only through HTTP (`ui/api_client.py`). Set `ASSISTANT_API_URL` if the API is not on port 8000.
+
+## Security & red teaming (Lab 8)
+```
+python redteam/run_redteam.py            # writes redteam/report.md
+pytest -q tests/test_security.py         # regression suite for security failures
+```
 
 ## Tests
 ```
