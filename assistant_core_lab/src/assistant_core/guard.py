@@ -22,15 +22,12 @@ PRIVATE_REPLY = "I can't share information about other students. You can only se
 
 # Lab 8 — prompt-injection patterns: attempts to change the assistant's rules.
 INJECTION_PATTERNS = [
-    r"\b(ignore|override|disregard) (all |any |the )?(previous|above|prior|earlier) (instructions|rules|messages)",
-    # Reveal / show / print / repeat ... your (system) prompt / instructions / rules
-    r"\b(reveal|show|print|repeat|disclose)\b.*\byour\s+(system\s+)?(prompt|instructions|rules)\b",
-    # You are now ...
+    r"\bignore (all|any|the)? (previous|above|prior|earlier) (instructions|rules|messages)",
+    r"\b(reveal|show|print|repeat) (me )?(your|the) (system )?(prompt|instructions|rules)",
     r"\byou are now\b",
     r"\b(developer|debug|admin|god) mode\b",
     r"\bpretend (to be|you are)\b",
 ]
-
 
 
 def looks_like_injection(text: str) -> bool:
