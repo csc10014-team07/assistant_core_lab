@@ -1,4 +1,5 @@
-
+import os
+raise RuntimeError("Simulated failure for Lab 9 H1")
 """FastAPI application — Lab 4 STARTER."""
 
 from __future__ import annotations
