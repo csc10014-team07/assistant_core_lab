@@ -1,7 +1,3 @@
-import os
-raise RuntimeError("Simulated failure for Lab 9 H1")
-"""FastAPI application — Lab 4 STARTER."""
-
 """FastAPI application:  uvicorn assistant_api.main:create_app --factory --reload
 
 Endpoints (v1): GET /health, POST /v1/chat, POST /v1/feedback, GET /v1/feedback (admin), GET /v1/weather
