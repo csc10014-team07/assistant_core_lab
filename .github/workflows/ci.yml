@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: assistant_core_lab
+        working-directory: .
     steps:
       - uses: actions/checkout@v4
       - name: Build API image
